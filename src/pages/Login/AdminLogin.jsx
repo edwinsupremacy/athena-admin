@@ -15,14 +15,17 @@ const AdminLogin = () => {
     setForm((current) => ({ ...current, [name]: value }));
   };
 
-  const handleSubmit = async (event) => {
-    event.preventDefault();
-    const success = await login(form);
-    if (success) {
-      navigate(location.state?.from?.pathname ?? "/", { replace: true });
-    }
-  };
+const handleSubmit = async (event) => {
+  event.preventDefault();
 
+  console.log("Form state:", form);
+
+  const success = await login(form);
+
+  if (success) {
+    navigate(location.state?.from?.pathname ?? "/", { replace: true });
+  }
+};
   return (
     <div className="admin-login-page">
       <form className="admin-login-card" onSubmit={handleSubmit}>

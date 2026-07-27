@@ -1,10 +1,13 @@
 import api from "./client";
 
 export const loginAdmin = async ({ userNameOrEmailorPhone, password }) => {
+  console.log("Sending:", { userNameOrEmailorPhone, password });
+
   const response = await api.post("/api/Admin/login-admin", {
     userNameOrEmailorPhone,
     password,
   });
+
   return response.data;
 };
 
