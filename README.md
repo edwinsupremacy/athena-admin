@@ -31,14 +31,14 @@ production admin URL too once it's deployed.
 
 | Route | Page | Backend endpoint(s) |
 |---|---|---|
-| /login | Admin login | POST api/AdminController/login-admin |
+| /login | Admin login | POST api/Admin/login-admin |
 | / | Overview | GET transaction/get-all (stats computed client-side) |
-| /products | Products list | GET api/products/get-items or category/{category}, DELETE api/AdminController/delete-item/{id} |
-| /products/new | Add product | POST api/AdminController/post-item |
-| /products/:id/edit | Edit product | GET api/products/get-item/{id}, PUT api/AdminController/update-item/{id} |
+| /products | Products list | GET api/products/get-items or category/{category}, DELETE api/Admin/delete-item/{id} |
+| /products/new | Add product | POST api/Admin/post-item |
+| /products/:id/edit | Edit product | GET api/products/get-item/{id}, PUT api/Admin/update-item/{id} |
 | /orders | Orders list | GET transaction/get-all |
 | /orders/:id | Order detail | GET transaction/get-order/{id} |
-| /account | Account | DELETE api/AdminController/delete-account |
+| /account | Account | DELETE api/Admin/delete-account |
 
 Every route except /login is behind RequireAdminAuth, which checks for a
 stored admin session and redirects to /login if there isn't one.

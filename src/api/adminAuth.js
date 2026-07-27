@@ -1,7 +1,7 @@
 import api from "./client";
 
 export const loginAdmin = async ({ userNameOrEmailorPhone, password }) => {
-  const response = await api.post("/api/AdminController/login-admin", {
+  const response = await api.post("/api/Admin/login-admin", {
     userNameOrEmailorPhone,
     password,
   });
@@ -9,12 +9,12 @@ export const loginAdmin = async ({ userNameOrEmailorPhone, password }) => {
 };
 
 export const registerAdmin = async (payload) => {
-  const response = await api.post("/api/AdminController/register-admin", payload);
+  const response = await api.post("/api/Admin/register-admin", payload);
   return response.data;
 };
 
 export const deleteAdminAccount = async (password) => {
-  const response = await api.delete("/api/AdminController/delete-account", {
+  const response = await api.delete("/api/Admin/delete-account", {
     data: { password },
   });
   return response.data;

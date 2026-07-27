@@ -39,7 +39,7 @@ const buildItemForm = ({ name, price, category, priceRange, color, shoeType, siz
 
 export const createItem = async (item) => {
   const form = buildItemForm(item);
-  const response = await api.post("/api/AdminController/post-item", form, {
+  const response = await api.post("/api/Admin/post-item", form, {
     headers: { "Content-Type": "multipart/form-data" },
   });
   return response.data;
@@ -47,13 +47,13 @@ export const createItem = async (item) => {
 
 export const updateItem = async (id, item) => {
   const form = buildItemForm(item);
-  const response = await api.put(`/api/AdminController/update-item/${id}`, form, {
+  const response = await api.put(`/api/Admin/update-item/${id}`, form, {
     headers: { "Content-Type": "multipart/form-data" },
   });
   return response.data;
 };
 
 export const deleteItem = async (id) => {
-  const response = await api.delete(`/api/AdminController/delete-item/${id}`);
+  const response = await api.delete(`/api/Admin/delete-item/${id}`);
   return response.data;
 };
