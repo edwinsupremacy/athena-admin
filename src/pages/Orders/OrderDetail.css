@@ -1,0 +1,111 @@
+.order-detail-page {
+  padding: 28px 32px;
+  max-width: 900px;
+}
+
+.back-link {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: none;
+  border: none;
+  font-size: 13px;
+  font-weight: 600;
+  color: #555;
+  cursor: pointer;
+  padding: 0;
+  margin-bottom: 16px;
+}
+
+.back-link:hover {
+  color: #000;
+}
+
+.order-detail-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.order-detail-layout {
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+}
+
+.order-box {
+  flex: 1;
+  border: 1px solid #e5e5e5;
+  border-radius: 6px;
+  padding: 20px;
+}
+
+.section-heading {
+  font-size: 15px;
+  font-weight: 700;
+  margin-bottom: 14px;
+  margin-top: 20px;
+}
+
+.section-heading:first-child {
+  margin-top: 0;
+}
+
+.order-item-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid #eee;
+  font-size: 13px;
+}
+
+.order-item-img {
+  width: 44px;
+  height: 44px;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+.order-item-info {
+  flex: 1;
+}
+
+.order-item-name {
+  font-weight: 600;
+}
+
+.order-item-meta {
+  color: #777;
+  font-size: 12px;
+  margin-top: 2px;
+}
+
+.order-item-price {
+  font-weight: 600;
+}
+
+.order-total-row {
+  border-bottom: none;
+  justify-content: space-between;
+  font-weight: 700;
+  font-size: 14px;
+  padding-top: 14px;
+}
+
+.detail-list div {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-bottom: 1px solid #f2f2f2;
+  font-size: 13px;
+}
+
+.detail-list dt {
+  color: #777;
+}
+
+.detail-list dd {
+  font-weight: 600;
+}

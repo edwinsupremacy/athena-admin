@@ -1,0 +1,33 @@
+.admin-account {
+  padding: 28px 32px;
+  max-width: 560px;
+}
+
+.account-box {
+  margin-top: 20px;
+}
+
+.danger-zone {
+  margin-top: 20px;
+  border-color: #f3d4d4;
+}
+
+.delete-confirm-form {
+  margin-top: 14px;
+  max-width: 320px;
+}
+
+.delete-confirm-form .form-group input {
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid #e0e0e0;
+  background-color: #f7f7f9;
+  border-radius: 4px;
+  font-size: 14px;
+}
+
+.delete-confirm-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 6px;
+}
