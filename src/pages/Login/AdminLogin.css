@@ -93,3 +93,20 @@
   background-color: #aaa;
   cursor: not-allowed;
 }
+
+.admin-auth-footer {
+  text-align: center;
+  font-size: 13px;
+  color: #777;
+  margin-top: 18px;
+}
+
+.admin-auth-footer a {
+  color: #000;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.admin-auth-footer a:hover {
+  text-decoration: underline;
+}

@@ -3,7 +3,9 @@ import { AdminAuthProvider } from "./context/AdminAuthContext";
 import RequireAdminAuth from "./routes/RequireAdminAuth";
 import AdminLayout from "./layout/AdminLayout";
 import AdminLogin from "./pages/Login/AdminLogin";
+import AdminRegister from "./pages/Register/AdminRegister";
 import AdminOverview from "./pages/Overview/AdminOverview";
+import AdminAnalytics from "./pages/Analytics/AdminAnalytics";
 import AdminProducts from "./pages/Products/AdminProducts";
 import ProductForm from "./pages/Products/ProductForm";
 import AdminOrders from "./pages/Orders/AdminOrders";
@@ -16,6 +18,7 @@ const App = () => {
       <BrowserRouter>
         <Routes>
           <Route path="/login" element={<AdminLogin />} />
+          <Route path="/register" element={<AdminRegister />} />
 
           <Route
             element={
@@ -25,6 +28,7 @@ const App = () => {
             }
           >
             <Route path="/" element={<AdminOverview />} />
+            <Route path="/analytics" element={<AdminAnalytics />} />
             <Route path="/products" element={<AdminProducts />} />
             <Route path="/products/new" element={<ProductForm />} />
             <Route path="/products/:id/edit" element={<ProductForm />} />

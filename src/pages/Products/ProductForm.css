@@ -150,3 +150,52 @@
   border-top: 1px solid #eee;
   padding-top: 24px;
 }
+
+@media (max-width: 800px) {
+  .product-form-page {
+    padding: 18px 16px;
+  }
+
+  .product-form-layout {
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .product-form-image {
+    flex: none;
+    width: 100%;
+    max-width: 260px;
+  }
+
+  .form-row {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  /* Inputs are already font-size:14px, which is enough to stop iOS Safari
+     auto-zooming on focus, so no separate mobile override is needed there. */
+
+  .size-row {
+    flex-wrap: wrap;
+  }
+
+  .size-row input {
+    width: 90px;
+  }
+
+  /* Fixed action bar keeps Save/Cancel reachable without hunting for them
+     at the bottom of a long form on a small screen. */
+  .product-form-actions {
+    position: sticky;
+    bottom: 0;
+    background: #fff;
+    margin: 24px -16px 0;
+    padding: 14px 16px calc(env(safe-area-inset-bottom, 0) + 14px);
+    border-top: 1px solid #eee;
+  }
+
+  .product-form-actions button {
+    flex: 1;
+    min-height: 44px;
+  }
+}

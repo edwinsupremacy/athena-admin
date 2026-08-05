@@ -1,3 +1,7 @@
 .admin-orders {
   padding: 28px 32px;
 }
+
+@media (max-width: 700px) {
+  .admin-orders { padding: 18px 16px; }
+}

@@ -1,0 +1,203 @@
+.admin-analytics {
+  padding: 28px 32px;
+}
+
+.admin-analytics-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.analytics-month-nav {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid #ededed;
+  border-radius: 8px;
+  padding: 6px 10px;
+  flex-shrink: 0;
+}
+
+.analytics-month-nav span {
+  font-size: 14px;
+  font-weight: 700;
+  min-width: 110px;
+  text-align: center;
+}
+
+.analytics-month-nav button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: none;
+  background: none;
+  border-radius: 6px;
+  cursor: pointer;
+  color: #000;
+}
+
+.analytics-month-nav button:hover:not(:disabled) {
+  background: #f5f5f5;
+}
+
+.analytics-month-nav button:disabled {
+  color: #ccc;
+  cursor: not-allowed;
+}
+
+.analytics-stat-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.analytics-stat-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border: 2px solid #ededed;
+  border-radius: 8px;
+  padding: 18px;
+}
+
+.analytics-stat-icon {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.analytics-icon-revenue { background: #e6f4ea; color: #0a6b34; }
+.analytics-icon-orders { background: #eef1ff; color: #3b4bd6; }
+.analytics-icon-paid { background: #e6f4ea; color: #0a6b34; }
+.analytics-icon-pending { background: #faeeda; color: #854f0b; }
+
+.analytics-charts-row {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 20px;
+  align-items: stretch;
+}
+
+.analytics-panel {
+  border: 1px solid #ededed;
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+.analytics-charts-row .analytics-panel {
+  margin-bottom: 0;
+}
+
+.analytics-panel .section-heading {
+  margin: 0 0 16px;
+}
+
+.analytics-chart-wrap {
+  position: relative;
+  width: 100%;
+}
+
+.analytics-chart-tall {
+  height: 260px;
+}
+
+.top-products-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.top-product-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.top-product-info {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 13px;
+}
+
+.top-product-name {
+  font-weight: 600;
+}
+
+.top-product-meta {
+  color: #777;
+  flex-shrink: 0;
+  font-size: 12px;
+}
+
+.top-product-bar-track {
+  height: 6px;
+  border-radius: 4px;
+  background: #f0f0f0;
+  overflow: hidden;
+}
+
+.top-product-bar-fill {
+  height: 100%;
+  background: #000;
+  border-radius: 4px;
+}
+
+@media (max-width: 900px) {
+  .admin-analytics {
+    padding: 18px 16px;
+  }
+
+  .admin-analytics-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .analytics-month-nav {
+    align-self: flex-start;
+  }
+
+  .analytics-stat-cards {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .analytics-stat-card {
+    padding: 14px;
+    gap: 10px;
+  }
+
+  .analytics-stat-icon {
+    width: 34px;
+    height: 34px;
+  }
+
+  .analytics-stat-card .stat-value {
+    font-size: 18px;
+  }
+
+  .analytics-charts-row {
+    grid-template-columns: 1fr;
+  }
+
+  .analytics-chart-tall {
+    height: 220px;
+  }
+}
+
+@media (max-width: 380px) {
+  .analytics-stat-cards {
+    grid-template-columns: 1fr;
+  }
+}

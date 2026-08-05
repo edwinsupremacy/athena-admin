@@ -84,3 +84,8 @@
 .card-action-danger:hover {
   background: #fbe9e9;
 }
+@media (max-width: 420px) {
+  .card { padding: 12px; }
+  .card-actions { flex-direction: column; gap: 6px; }
+  .card-action-btn { min-height: 38px; }
+}

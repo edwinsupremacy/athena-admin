@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNavigate, useLocation } from "react-router-dom";
+import { useNavigate, useLocation, Link } from "react-router-dom";
 import { useAdminAuth } from "../../context/AdminAuthContext";
 import logo from "../../assets/logo.png";
 import "./AdminLogin.css";
@@ -15,17 +15,15 @@ const AdminLogin = () => {
     setForm((current) => ({ ...current, [name]: value }));
   };
 
-const handleSubmit = async (event) => {
-  event.preventDefault();
+  const handleSubmit = async (event) => {
+    event.preventDefault();
 
-  console.log("Form state:", form);
+    const success = await login(form);
 
-  const success = await login(form);
-
-  if (success) {
-    navigate(location.state?.from?.pathname ?? "/", { replace: true });
-  }
-};
+    if (success) {
+      navigate(location.state?.from?.pathname ?? "/", { replace: true });
+    }
+  };
   return (
     <div className="admin-login-page">
       <form className="admin-login-card" onSubmit={handleSubmit}>
@@ -68,6 +66,10 @@ const handleSubmit = async (event) => {
         <button type="submit" className="admin-login-btn" disabled={loading}>
           {loading ? "Signing in..." : "Sign in"}
         </button>
+
+        <p className="admin-auth-footer">
+          Need an account? <Link to="/register">Register</Link>
+        </p>
       </form>
       
     </div>
