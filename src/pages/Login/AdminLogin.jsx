@@ -8,7 +8,10 @@ const AdminLogin = () => {
   const { login, loading, error } = useAdminAuth();
   const navigate = useNavigate();
   const location = useLocation();
-  const [form, setForm] = useState({ userNameOrEmailorPhone: "", password: "" });
+  const [form, setForm] = useState({
+    userNameOrEmailorPhone: "",
+    password: "",
+  });
 
   const handleChange = (event) => {
     const { name, value } = event.target;
@@ -32,7 +35,11 @@ const AdminLogin = () => {
         <p className="admin-login-subheading">Manage products and orders</p>
 
         {error && <div className="admin-login-error">{error}</div>}
-
+        {error.includes?.("confirm your email") && (
+          <p className="admin-auth-footer">
+            <Link to="/confirm-email">Send me a new confirmation link</Link>
+          </p>
+        )}
         <div className="form-group">
           <label htmlFor="userNameOrEmailorPhone">
             Username, email or phone<span className="required">*</span>
@@ -71,7 +78,6 @@ const AdminLogin = () => {
           Need an account? <Link to="/register">Register</Link>
         </p>
       </form>
-      
     </div>
   );
 };

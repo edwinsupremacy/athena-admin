@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { Loading, ErrorState } from "../../components/Status/Status";
 import { Bar, Doughnut } from "react-chartjs-2";
-import { Loading, ErrorState } from "../../components/Status/Status";
 import {
   Chart as ChartJS,
   CategoryScale,

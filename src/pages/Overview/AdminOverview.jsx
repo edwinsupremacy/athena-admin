@@ -38,7 +38,7 @@ const AdminOverview = () => {
       <p className="page-subheading">A snapshot of your store</p>
 
       {isLoading ? (
-        <p className="grid-status">Loading...</p>
+        <Loading label="Loading..." />
       ) : error ? (
         <ErrorState message={error} />
       ) : (

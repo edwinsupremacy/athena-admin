@@ -118,3 +118,5 @@
 .form-group input { border-radius: 10px; }
 .form-group input:focus { outline: none; border-color: #b3813a; box-shadow: 0 0 0 3px rgba(179,129,58,.3); }
 .admin-login-btn { border-radius: 10px; }
+
+.auth-icon { display: block; margin: 0 auto 16px; color: #b3813a; }  

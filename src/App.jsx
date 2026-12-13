@@ -11,6 +11,7 @@ import ProductForm from "./pages/Products/ProductForm";
 import AdminOrders from "./pages/Orders/AdminOrders";
 import OrderDetail from "./pages/Orders/OrderDetail";
 import AdminAccount from "./pages/Account/AdminAccount";
+import ConfirmEmail from "./pages/ConfirmEmail/ConfirmEmail";
 
 const App = () => {
   return (
@@ -19,6 +20,7 @@ const App = () => {
         <Routes>
           <Route path="/login" element={<AdminLogin />} />
           <Route path="/register" element={<AdminRegister />} />
+          <Route path="/confirm-email" element={<ConfirmEmail />} />
 
           <Route
             element={
