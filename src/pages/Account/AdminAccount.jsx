@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useAdminAuth } from "../../context/AdminAuthContext";
 import { deleteAdminAccount } from "../../api/adminAuth";
 import "./AdminAccount.css";
+import { Loading, ErrorState } from "../../components/Status/Status";
 
 const AdminAccount = () => {
   const { admin, logout } = useAdminAuth();
@@ -18,7 +19,7 @@ const AdminAccount = () => {
       await deleteAdminAccount(password);
       logout();
     } catch (requestError) {
-      setError(requestError.response?.data || "Could not delete account. Check your password.");
+      setError(errorMessage(requestError, "text") || "Could not delete account. Check your password.");
     } finally {
       setDeleting(false);
     }

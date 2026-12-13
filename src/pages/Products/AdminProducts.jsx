@@ -4,6 +4,7 @@ import Filtersidebar from "../../components/FiltersSidebar/Filtersidebar";
 import ProductCard from "../../components/ProductCard/ProductCard";
 import { getItems, deleteItem } from "../../api/adminItems";
 import "./AdminProducts.css";
+import { Loading, ErrorState } from "../../components/Status/Status";
 
 const categories = ["", "Men", "Women", "Kids"];
 
@@ -22,7 +23,7 @@ const AdminProducts = () => {
       .then(setItems)
       .catch((requestError) => {
         setItems([]);
-        if (requestError.response?.status !== 404) setError(requestError.response?.data || "Unable to load products.");
+        if (requestError.response?.status !== 404) setError(errorMessage(requestError, "text") || "Unable to load products.");
       })
       .finally(() => setIsLoading(false));
   };
@@ -35,7 +36,7 @@ const AdminProducts = () => {
       await deleteItem(item.id);
       setItems((current) => current.filter((existing) => existing.id !== item.id));
     } catch (requestError) {
-      alert(requestError.response?.data || "Could not delete product. Try again.");
+      alert(errorMessage(requestError, "text") || "Could not delete product. Try again.");
     }
   };
 
@@ -70,9 +71,9 @@ const AdminProducts = () => {
         </aside>
         <div className="admin-products-grid">
           {isLoading ? (
-            <p className="grid-status">Loading products...</p>
+            <Loading label="Loading ..." />
           ) : error ? (
-            <p className="grid-status">{error}</p>
+            <ErrorState message={error} />
           ) : items.length === 0 ? (
             <p className="grid-status">No products match your filters.</p>
           ) : (

@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
+import { Loading, ErrorState } from "../../components/Status/Status";
 import { Bar, Doughnut } from "react-chartjs-2";
+import { Loading, ErrorState } from "../../components/Status/Status";
 import {
   Chart as ChartJS,
   CategoryScale,
@@ -9,7 +11,17 @@ import {
   Tooltip,
   Legend,
 } from "chart.js";
-import { ChevronLeft, ChevronRight, TrendingUp, ShoppingBag, CheckCircle2, Clock3 } from "lucide-react";
+import {
+  ChevronLeft,
+  ChevronRight,
+  TrendingUp,
+  ShoppingBag,
+  CheckCircle2,
+  Clock3,
+  Download,
+} from "lucide-react";
+import { getMonthlySales } from "../../api/reports";
+import { errorMessage } from "../../utils/errorMessage";
 import { getAllOrders } from "../../api/adminOrders";
 import {
   buildMonthlyBuckets,
@@ -21,30 +33,57 @@ import {
 } from "../../utils/analytics";
 import "./AdminAnalytics.css";
 
-ChartJS.register(CategoryScale, LinearScale, BarElement, ArcElement, Tooltip, Legend);
+ChartJS.register(
+  CategoryScale,
+  LinearScale,
+  BarElement,
+  ArcElement,
+  Tooltip,
+  Legend,
+);
 
 const TREND_MONTHS = 6;
-const currency = (value) => `Ksh ${Number(value || 0).toLocaleString("en-KE", { maximumFractionDigits: 0 })}`;
+const currency = (value) =>
+  `Ksh ${Number(value || 0).toLocaleString("en-KE", { maximumFractionDigits: 0 })}`;
 
 const AdminAnalytics = () => {
   const [orders, setOrders] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState("");
   const [selectedMonth, setSelectedMonth] = useState(currentMonthKey());
+  const [exporting, setExporting] = useState(false);
+  const [exportError, setExportError] = useState("");
 
   useEffect(() => {
     getAllOrders()
       .then(setOrders)
       .catch((requestError) => {
         setOrders([]);
-        if (requestError.response?.status !== 404) setError(requestError.response?.data || "Unable to load analytics.");
+        if (requestError.response?.status !== 404)
+          setError(errorMessage(requestError, "text") || "Unable to load analytics.");
       })
       .finally(() => setIsLoading(false));
   }, []);
+  const downloadPdf = async () => {
+    setExporting(true);
+    setExportError("");
 
+    try {
+      const report = await getMonthlySales(selectedMonth);
+      const { downloadSalesPdf } = await import("../../utils/salesPdf");
+      downloadSalesPdf(report);
+    } catch (e) {
+      setExportError(errorMessage(e, "Could not create the PDF."));
+    } finally {
+      setExporting(false);
+    }
+  };
   const buckets = useMemo(() => buildMonthlyBuckets(orders), [orders]);
 
-  const trendKeys = useMemo(() => recentMonthKeys(new Date(), TREND_MONTHS), []);
+  const trendKeys = useMemo(
+    () => recentMonthKeys(new Date(), TREND_MONTHS),
+    [],
+  );
   const earliestSelectable = trendKeys[0];
   const latestSelectable = currentMonthKey();
 
@@ -63,9 +102,15 @@ const AdminAnalytics = () => {
   };
 
   const selectedBucket = getBucket(buckets, selectedMonth);
-  const avgOrderValue = selectedBucket.paidCount > 0 ? selectedBucket.revenue / selectedBucket.paidCount : 0;
+  const avgOrderValue =
+    selectedBucket.paidCount > 0
+      ? selectedBucket.revenue / selectedBucket.paidCount
+      : 0;
   const products = topProducts(selectedBucket, 5);
-  const maxProductQty = Math.max(1, ...products.map((product) => product.quantity));
+  const maxProductQty = Math.max(
+    1,
+    ...products.map((product) => product.quantity),
+  );
 
   const trendData = {
     labels: trendKeys.map(formatMonthLabel),
@@ -73,7 +118,9 @@ const AdminAnalytics = () => {
       {
         label: "Revenue",
         data: trendKeys.map((key) => getBucket(buckets, key).revenue),
-        backgroundColor: trendKeys.map((key) => (key === selectedMonth ? "#000000" : "#d8d8d8")),
+        backgroundColor: trendKeys.map((key) =>
+          key === selectedMonth ? "#000000" : "#d8d8d8",
+        ),
         borderRadius: 4,
         maxBarThickness: 48,
       },
@@ -108,7 +155,12 @@ const AdminAnalytics = () => {
     labels: ["Paid", "Pending", "Failed", "Cancelled"],
     datasets: [
       {
-        data: [selectedBucket.paidCount, selectedBucket.pendingCount, selectedBucket.failedCount, selectedBucket.cancelledCount],
+        data: [
+          selectedBucket.paidCount,
+          selectedBucket.pendingCount,
+          selectedBucket.failedCount,
+          selectedBucket.cancelledCount,
+        ],
         backgroundColor: ["#0a6b34", "#e3a008", "#c00000", "#999999"],
         borderWidth: 0,
       },
@@ -120,7 +172,10 @@ const AdminAnalytics = () => {
     maintainAspectRatio: false,
     cutout: "68%",
     plugins: {
-      legend: { position: "bottom", labels: { boxWidth: 10, font: { size: 12 } } },
+      legend: {
+        position: "bottom",
+        labels: { boxWidth: 10, font: { size: 12 } },
+      },
     },
   };
 
@@ -131,50 +186,82 @@ const AdminAnalytics = () => {
       <div className="admin-analytics-header">
         <div>
           <h1 className="page-heading">Analytics</h1>
-          <p className="page-subheading">Revenue and sales performance by month</p>
+          <p className="page-subheading">
+            Revenue and sales performance by month
+          </p>
         </div>
-
+        <button
+          type="button"
+          className="primary-btn"
+          onClick={downloadPdf}
+          disabled={exporting}
+        >
+          <Download size={16} />
+          {exporting ? "Preparing..." : "Download PDF"}
+        </button>
         <div className="analytics-month-nav">
-          <button type="button" onClick={() => goToMonth(-1)} disabled={!canGoPrev} aria-label="Previous month">
+          <button
+            type="button"
+            onClick={() => goToMonth(-1)}
+            disabled={!canGoPrev}
+            aria-label="Previous month"
+          >
             <ChevronLeft size={18} />
           </button>
           <span>{formatMonthLabel(selectedMonth)}</span>
-          <button type="button" onClick={() => goToMonth(1)} disabled={!canGoNext} aria-label="Next month">
+          <button
+            type="button"
+            onClick={() => goToMonth(1)}
+            disabled={!canGoNext}
+            aria-label="Next month"
+          >
             <ChevronRight size={18} />
           </button>
         </div>
       </div>
-
+      {exportError && (
+        <p role="alert" style={{ color: "#c00" }}>
+          {exportError}
+        </p>
+      )}
       {isLoading ? (
-        <p className="grid-status">Loading analytics...</p>
+        <Loading label="Loading ..." />
       ) : error ? (
-        <p className="grid-status">{error}</p>
+        <ErrorState message={error} />
       ) : (
         <>
           <div className="analytics-stat-cards">
             <div className="analytics-stat-card">
-              <div className="analytics-stat-icon analytics-icon-revenue"><TrendingUp size={18} /></div>
+              <div className="analytics-stat-icon analytics-icon-revenue">
+                <TrendingUp size={18} />
+              </div>
               <div>
                 <p className="stat-label">Revenue</p>
                 <p className="stat-value">{currency(selectedBucket.revenue)}</p>
               </div>
             </div>
             <div className="analytics-stat-card">
-              <div className="analytics-stat-icon analytics-icon-orders"><ShoppingBag size={18} /></div>
+              <div className="analytics-stat-icon analytics-icon-orders">
+                <ShoppingBag size={18} />
+              </div>
               <div>
                 <p className="stat-label">Orders</p>
                 <p className="stat-value">{selectedBucket.orderCount}</p>
               </div>
             </div>
             <div className="analytics-stat-card">
-              <div className="analytics-stat-icon analytics-icon-paid"><CheckCircle2 size={18} /></div>
+              <div className="analytics-stat-icon analytics-icon-paid">
+                <CheckCircle2 size={18} />
+              </div>
               <div>
                 <p className="stat-label">Paid</p>
                 <p className="stat-value">{selectedBucket.paidCount}</p>
               </div>
             </div>
             <div className="analytics-stat-card">
-              <div className="analytics-stat-icon analytics-icon-pending"><Clock3 size={18} /></div>
+              <div className="analytics-stat-icon analytics-icon-pending">
+                <Clock3 size={18} />
+              </div>
               <div>
                 <p className="stat-label">Avg order value</p>
                 <p className="stat-value">{currency(avgOrderValue)}</p>
@@ -184,14 +271,18 @@ const AdminAnalytics = () => {
 
           <div className="analytics-charts-row">
             <div className="analytics-panel analytics-trend-panel">
-              <h2 className="section-heading">Revenue trend — last {TREND_MONTHS} months</h2>
+              <h2 className="section-heading">
+                Revenue trend — last {TREND_MONTHS} months
+              </h2>
               <div className="analytics-chart-wrap analytics-chart-tall">
                 <Bar data={trendData} options={trendOptions} />
               </div>
             </div>
 
             <div className="analytics-panel">
-              <h2 className="section-heading">Orders by status — {formatMonthLabel(selectedMonth)}</h2>
+              <h2 className="section-heading">
+                Orders by status — {formatMonthLabel(selectedMonth)}
+              </h2>
               {hasStatusData ? (
                 <div className="analytics-chart-wrap analytics-chart-tall">
                   <Doughnut data={statusData} options={statusOptions} />
@@ -203,7 +294,9 @@ const AdminAnalytics = () => {
           </div>
 
           <div className="analytics-panel">
-            <h2 className="section-heading">Top products — {formatMonthLabel(selectedMonth)}</h2>
+            <h2 className="section-heading">
+              Top products — {formatMonthLabel(selectedMonth)}
+            </h2>
             {products.length === 0 ? (
               <p className="grid-status">No paid orders in this month yet.</p>
             ) : (
@@ -212,10 +305,17 @@ const AdminAnalytics = () => {
                   <div className="top-product-row" key={product.name}>
                     <div className="top-product-info">
                       <span className="top-product-name">{product.name}</span>
-                      <span className="top-product-meta">{product.quantity} sold · {currency(product.revenue)}</span>
+                      <span className="top-product-meta">
+                        {product.quantity} sold · {currency(product.revenue)}
+                      </span>
                     </div>
                     <div className="top-product-bar-track">
-                      <div className="top-product-bar-fill" style={{ width: `${(product.quantity / maxProductQty) * 100}%` }} />
+                      <div
+                        className="top-product-bar-fill"
+                        style={{
+                          width: `${(product.quantity / maxProductQty) * 100}%`,
+                        }}
+                      />
                     </div>
                   </div>
                 ))}

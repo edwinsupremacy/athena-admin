@@ -11,6 +11,11 @@ export const getOrderById = async (id) => {
 };
 
 export const getOrderByReference = async (orderReference) => {
-  const response = await api.get(`/transaction/get-by-reference/${orderReference}`);
+  const response = await api.get(
+    `/transaction/get-by-reference/${orderReference}`,
+  );
   return response.data;
 };
+
+export const setOrderStage = async (id, stage) =>
+  api.put(`/api/orders/${id}/stage`, { stage });
