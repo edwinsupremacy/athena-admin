@@ -110,3 +110,13 @@
 .admin-auth-footer a:hover {
   text-decoration: underline;
 }
+
+
+.admin-login-page { background: linear-gradient(rgba(33,23,18,.65), rgba(33,23,18,.75)), url("../../assets/auth-bg.jpg") center / cover; }
+.admin-login-card { background: rgba(255,255,255,.82); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); /* frosted glass */
+  border: 1px solid rgba(255,255,255,.6); border-radius: 18px; box-shadow: 0 30px 70px rgba(0,0,0,.4); }
+.form-group input { border-radius: 10px; }
+.form-group input:focus { outline: none; border-color: #b3813a; box-shadow: 0 0 0 3px rgba(179,129,58,.3); }
+.admin-login-btn { border-radius: 10px; }
+
+.auth-icon { display: block; margin: 0 auto 16px; color: #b3813a; }  

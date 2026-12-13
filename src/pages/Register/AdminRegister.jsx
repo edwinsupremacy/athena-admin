@@ -1,10 +1,12 @@
 import { useState } from "react";
-import { useNavigate, Link } from "react-router-dom";
-import { Check, X } from "lucide-react";
+import { Link } from "react-router-dom";
+import { Check, X, MailCheck } from "lucide-react";
 import { useAdminAuth } from "../../context/AdminAuthContext";
 import logo from "../../assets/logo.png";
 import "../Login/AdminLogin.css";
 import "./AdminRegister.css";
+import { resendConfirmation } from "../../api/adminAuth";
+import { errorMessage } from "../../utils/errorMessage";
 
 const emptyForm = {
   firstName: "",
@@ -26,10 +28,10 @@ const passwordRules = [
 
 const AdminRegister = () => {
   const { register, loading, error } = useAdminAuth();
-  const navigate = useNavigate();
   const [form, setForm] = useState(emptyForm);
   const [passwordTouched, setPasswordTouched] = useState(false);
-
+  const [done, setDone] = useState(null);
+  const [note, setNote] = useState("")
   const handleChange = (event) => {
     const { name, value } = event.target;
     setForm((current) => ({ ...current, [name]: value }));
@@ -43,9 +45,29 @@ const AdminRegister = () => {
     event.preventDefault();
     if (!canSubmit) return;
 
-    const success = await register(form);
-    if (success) navigate("/", { replace: true });
+    const result = await register(form);
+    if (result) setDone(result);
   };
+
+   const resend = async () => {
+    try { setNote(await resendConfirmation(done.email)); }
+    catch (err) { setNote(errorMessage(err, "Could not resend. Try again.")); }
+  };
+
+  if (done) {   
+    return (
+      <div className="admin-login-page">
+        <div className="admin-login-card">
+          <MailCheck className="auth-icon" size={48} />
+          <h1 className="admin-login-heading">Check your email</h1>
+          <p className="admin-login-subheading">{done.message} ({done.email})</p>
+          {note && <p className="admin-login-subheading">{note}</p>}
+          <button type="button" className="admin-login-btn" onClick={resend}>Resend email</button>
+          <p className="admin-auth-footer"><Link to="/login">Back to sign in</Link></p>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="admin-login-page">

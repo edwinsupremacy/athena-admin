@@ -3,6 +3,7 @@ import { useNavigate, useParams } from "react-router-dom";
 import { Plus, X } from "lucide-react";
 import { getItem, createItem, updateItem } from "../../api/adminItems";
 import "./ProductForm.css";
+import { Loading, ErrorState } from "../../components/Status/Status";
 
 const CATEGORIES = ["Men", "Women", "Kids"];
 const PRICE_RANGES = ["Low", "Medium", "High"];
@@ -97,13 +98,13 @@ const ProductForm = () => {
       }
       navigate("/products");
     } catch (requestError) {
-      setError(requestError.response?.data || "Could not save this product. Try again.");
+      setError(errorMessage(requestError, "text") || "Could not save this product. Try again.");
     } finally {
       setSaving(false);
     }
   };
 
-  if (loading) return <div className="product-form-page"><p className="grid-status">Loading product...</p></div>;
+  if (loading) return <div className="product-form-page"><Loading label="Loading ..." /></div>;
 
   return (
     <div className="product-form-page">

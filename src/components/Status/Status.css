@@ -1,0 +1,5 @@
+.ui-loading, .ui-error { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; min-height: 280px; text-align: center; color: #6b6b6b; }
+.ui-spin { animation: ui-spin .8s linear infinite; color: #b3813a; }
+.ui-error { border: 1px solid #f3caca; background: #fff6f6; border-radius: 14px; padding: 28px; }
+.ui-error svg { color: #c00; }
+@keyframes ui-spin { to { transform: rotate(360deg); } }

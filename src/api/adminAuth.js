@@ -1,7 +1,7 @@
 import api from "./client";
 
 export const loginAdmin = async ({ userNameOrEmailorPhone, password }) => {
-  console.log("Sending:", { userNameOrEmailorPhone, password });
+  
 
   const response = await api.post("/api/Admin/login-admin", {
     userNameOrEmailorPhone,
@@ -22,4 +22,8 @@ export const deleteAdminAccount = async (password) => {
   });
   return response.data;
 };
-///fixes for later
+
+export const confirmEmail = async (userId, code) =>
+  (await api.post("/api/Admin/confirm-email", { userId, code })).data;
+export const resendConfirmation = async (email) =>
+  (await api.post("/api/Admin/resend-confirmation", { email })).data;

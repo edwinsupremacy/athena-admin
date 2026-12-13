@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { getAllOrders } from "../../api/adminOrders";
 import "./AdminOverview.css";
+import { Loading, ErrorState } from "../../components/Status/Status";
 
 const AdminOverview = () => {
   const navigate = useNavigate();
@@ -14,7 +15,7 @@ const AdminOverview = () => {
       .then(setOrders)
       .catch((requestError) => {
         setOrders([]);
-        if (requestError.response?.status !== 404) setError(requestError.response?.data || "Unable to load orders.");
+        if (requestError.response?.status !== 404) setError(errorMessage(requestError, "text") || "Unable to load orders.");
       })
       .finally(() => setIsLoading(false));
   }, []);
@@ -37,9 +38,9 @@ const AdminOverview = () => {
       <p className="page-subheading">A snapshot of your store</p>
 
       {isLoading ? (
-        <p className="grid-status">Loading...</p>
+        <Loading label="Loading..." />
       ) : error ? (
-        <p className="grid-status">{error}</p>
+        <ErrorState message={error} />
       ) : (
         <>
           <div className="stat-cards">

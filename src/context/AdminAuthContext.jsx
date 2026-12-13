@@ -1,5 +1,6 @@
 import { createContext, useContext, useState } from "react";
 import { loginAdmin as loginAdminRequest, registerAdmin as registerAdminRequest } from "../api/adminAuth";
+import { errorMessage } from "../utils/errorMessage";
 
 const AdminAuthContext = createContext(null);
 const TOKEN_KEY = "athena-admin-token";
@@ -47,21 +48,9 @@ export const AdminAuthProvider = ({ children }) => {
     setLoading(true);
     setError("");
     try {
-      const data = await registerAdminRequest(payload);
-      const user = {
-        userName: data.userName,
-        firstName: data.firstName,
-        secondName: data.secondName,
-        email: data.email,
-        phoneNumber: data.phoneNumber,
-        role: data.role,
-      };
-      localStorage.setItem(TOKEN_KEY, data.token);
-      localStorage.setItem(USER_KEY, JSON.stringify(user));
-      setAdmin(user);
-      return true;
+      return await registerAdminRequest(payload); 
     } catch (err) {
-      setError(err.response?.data ?? "Registration failed. Try again.");
+      setError(errorMessage(err, "Registration failed. Try again."));
       return false;
     } finally {
       setLoading(false);
